@@ -32,3 +32,12 @@ foreach(var player in top3)
 Console.WriteLine(player);
 }
 
+Console.WriteLine("\n3. Aggregációs statisztikák:");
+Console.WriteLine($"Összes győzelem a bajnokságban: {jatekosok.Sum(x => x.Gyozelmek)} db");
+Console.WriteLine($"Átlagos pontszám: {Math.Round(jatekosok.Average(x => x.Pontszam), 1)} pont");
+Console.WriteLine($"Legmagasabb pontszám: {jatekosok.Max(x => x.Pontszam)} pont");
+Console.WriteLine($"Legalacsonyabb pontszám: {jatekosok.Min(x => x.Pontszam)} pont");
+
+
+
+
