@@ -38,6 +38,12 @@ Console.WriteLine($"Átlagos pontszám: {Math.Round(jatekosok.Average(x => x.Pon
 Console.WriteLine($"Legmagasabb pontszám: {jatekosok.Max(x => x.Pontszam)} pont");
 Console.WriteLine($"Legalacsonyabb pontszám: {jatekosok.Min(x => x.Pontszam)} pont");
 
-
-
-
+Console.WriteLine("\n4. Elemkeresés és szélsőértékek");
+var topWinner = jatekosok.MaxBy(x => x.Gyozelmek);
+Console.WriteLine($"Legtöbb győzelem: {topWinner.JatekosNev} ({topWinner.Gyozelmek} győzelem)");
+var lowestScorer = jatekosok.MinBy(x => x.Pontszam);
+Console.WriteLine($"Legkevesebb pont: {topWinner.JatekosNev} ({topWinner.Pontszam} pont)");
+var specificPlayer = jatekosok.SingleOrDefault(x => x.Azonosito == "PL-104");
+Console.WriteLine($"PL-104 azonosítójú játékos: {specificPlayer.JatekosNev} ({specificPlayer.Csapat})");
+var firstInCS2 = jatekosok.FirstOrDefault(x => x.Jatek == "CS2" && x.Aktiv == false);
+Console.WriteLine($"Első inaktív CS2 játékos: {firstInCS2.JatekosNev} ({firstInCS2.Csapat})");
