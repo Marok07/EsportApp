@@ -26,7 +26,7 @@ namespace EsportApp
         }
         public override string ToString()
         {
-            return $"{Azonosito} {JatekosNev} ({Csapat} - {Jatek}) | Pont: {Pontszam} | Győzelmek: {Gyozelmek}";
+            return $"[{Azonosito}] {JatekosNev} ({Csapat} - {Jatek}) | Pont: {Pontszam} | Győzelmek: {Gyozelmek}";
         }
     }
 }

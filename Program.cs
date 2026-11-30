@@ -8,12 +8,13 @@ foreach (var line in File.ReadAllLines("jatekosok.txt").Skip(1))
 }
 Console.WriteLine($"Beolvasott játékosok száma: {jatekosok.Count()} fő");
 
-Console.WriteLine("Szűrés és egyedi értékek");
+Console.WriteLine("\n1. Szűrés és egyedi értékek");
 var szurtek = jatekosok.Select(x => x).Where(x => x.Aktiv == true && x.Pontszam >= 2500);
 Console.WriteLine($"Aktív, legalább 2500 pontos játékosok: {szurtek.Count()} fő");
 var games = jatekosok.Select(x => x.Jatek).Distinct();
-Console.Write("Versenyben szereplő játékok: ");
-int ctr = 0;
+Console.WriteLine($"Versenyben szereplő játékok: {string.Join(", ", games)}");
+//int ctr = 0;
+/*
 foreach(string game in games)
 {
     if (ctr == games.Count()-1)
@@ -22,4 +23,12 @@ foreach(string game in games)
     }
     else Console.Write(game + ", ");
     ctr++;
+}*/
+
+Console.WriteLine("\n2. Top 3 ranglista pontszám szerint:");
+var top3 = jatekosok.Select(x => x).OrderByDescending(x => x.Pontszam).Take(3);
+foreach(var player in top3)
+{
+Console.WriteLine(player);
 }
+
